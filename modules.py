@@ -154,10 +154,12 @@ def corfur(b,common,top):
     def module(name, symbols=common, **options):
         b.module(d/name,flags=WARN+' -Wno-error=unused-but-set-variable',
                  ANDROID_BUILD_TOP=top,TOP=top,TARGET_PRODUCT='corfur_g',KBUILD_EXTRA_SYMBOLS=symbols,**options)
-    module('input/touchscreen/touchscreen_mmi',CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS='y')
+    module('input/touchscreen/touchscreen_mmi',CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS='y',
+           CONFIG_BOARD_USES_DOUBLE_TAP_CTRL='y')
     touchscreen=d/'input/touchscreen/touchscreen_mmi/Module.symvers'
     module('input/touchscreen/focaltech_v2_mmi',f'{common} {touchscreen}',
            CONFIG_INPUT_TOUCHSCREEN_MMI='y',CONFIG_INPUT_FOCALTECH_0FLASH_MMI_IC_NAME='ft3519',
+           CONFIG_INPUT_FOCALTECH_MMI_ENABLE_DOUBLE_TAP='y',
            CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS='y')
     module('input/touchscreen/goodix_gtx8_v1510_mmi',f'{common} {touchscreen}',
            CONFIG_INPUT_TOUCHSCREEN_MMI='y',CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS='y')
